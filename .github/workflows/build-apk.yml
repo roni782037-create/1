@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar archivos
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Preparar proyecto
         run: |
@@ -30,9 +30,9 @@ jobs:
           echo "PROJECT_DIR=$DIR" >> $GITHUB_ENV
 
       - name: Instalar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Compilar la app web
         run: |
@@ -41,13 +41,13 @@ jobs:
           npm run build || npx vite build
 
       - name: Instalar Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
-          distribution: 'zulu'
+          distribution: 'temurin'
           java-version: '21'
 
       - name: Instalar Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Convertir a APK con Capacitor
         run: |
